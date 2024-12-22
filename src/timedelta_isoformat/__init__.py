@@ -152,8 +152,7 @@ class timedelta(datetime.timedelta):
         assert self >= timedelta(0), f"cannot produce ISO format for negative {self!r}"
         if not self:
             return "P0D"
-
-        if self.days % 7 == 0 and not self.seconds and not self.microseconds:
+        elif self.days % 7 == 0 and not self.seconds and not self.microseconds:
             return f"P{int(self.days / 7)}W"
 
         days = self.days
