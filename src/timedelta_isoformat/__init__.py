@@ -99,12 +99,12 @@ class timedelta(datetime.timedelta):
                 accumulator += "." if char == "," else char
                 continue
 
-            elif char == "T" and context is date_context:
+            if char == "T" and context is date_context:
                 time_context = iter(("H", "hours", "M", "minutes", "S", "seconds"))
                 yield from timedelta._parse(duration, context=time_context)
                 break
 
-            elif char == "W" and context is date_context and not unit:
+            if char == "W" and context is date_context and not unit:
                 context = iter(("W", "weeks"))
                 pass
 
@@ -152,7 +152,7 @@ class timedelta(datetime.timedelta):
         assert self >= timedelta(0), f"cannot produce ISO format for negative {self!r}"
         if not self:
             return "P0D"
-        elif self.days % 7 == 0 and not self.seconds and not self.microseconds:
+        if self.days % 7 == 0 and not self.seconds and not self.microseconds:
             return f"P{int(self.days / 7)}W"
 
         days = self.days
