@@ -1,6 +1,6 @@
 """Supplemental ISO8601 duration format support for :py:class:`datetime.timedelta`"""
 import datetime
-from typing import Iterator
+from collections.abc import Iterator
 
 
 class timedelta(datetime.timedelta):
