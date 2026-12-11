@@ -1,6 +1,6 @@
 """Supplemental ISO8601 duration format support for :py:class:`datetime.timedelta`"""
 import datetime
-from typing import Iterator, TypeAlias
+from typing import Iterator
 
 
 class timedelta(datetime.timedelta):
@@ -9,8 +9,8 @@ class timedelta(datetime.timedelta):
     """
     __slots__ = ()
 
-    Components: TypeAlias = Iterator[tuple[str, str, int | None, bool]]
-    Measurements: TypeAlias = Iterator[tuple[str, float]]
+    type Components = Iterator[tuple[str, str, int | None, bool]]
+    type Measurements = Iterator[tuple[str, float]]
 
     def __repr__(self) -> str:
         return f"timedelta_isoformat.{super().__repr__()}"
