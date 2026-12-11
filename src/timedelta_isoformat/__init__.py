@@ -136,7 +136,7 @@ class timedelta(datetime.timedelta):
         assert unit, "no measurements found"
 
     @staticmethod
-    def fromisoformat(duration: str) -> "timedelta":
+    def fromisoformat(duration: str) -> timedelta:
         """Parses an input string and returns a :py:class:`timedelta` result
 
         :raises: `ValueError` with an explanatory message when parsing fails
