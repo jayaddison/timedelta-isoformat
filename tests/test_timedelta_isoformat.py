@@ -101,6 +101,8 @@ invalid_durations = [
     ("PT5.:00:00", "unable to parse '5.' as a positive number"),
     ("PT12:34:56e10", "unexpected character 'e'"),
     ("P0000-0.0", "unable to parse '0.0' as a positive number"),
+    ("PT24:00:.0", "unable to parse '.0' as a positive number"),
+    ("PT24:00:0.", "unable to parse '0.' as a positive number"),
     # segment repetition
     ("PT5MT5S", "unexpected character 'T'"),
     ("P1W2W", "unexpected character 'W'"),
