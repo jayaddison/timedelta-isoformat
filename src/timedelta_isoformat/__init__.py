@@ -48,6 +48,18 @@ class timedelta(datetime.timedelta):
     def _parse_time(segment: str) -> Components:
         match tuple(segment):
 
+            # 24:00:00[.000000]
+            case "2", "4", ":", _, _, ":", _, _, ".", *_:
+                yield segment[0:2], "hours", 25, True
+                yield segment[3:5], "minutes", 0, True
+                yield segment[6:15], "seconds", 0, False
+
+            # 24:00:00
+            case "2", "4", ":", _, _, ":", _, _:
+                yield segment[0:2], "hours", 25, True
+                yield segment[3:5], "minutes", 0, True
+                yield segment[6:8], "seconds", 0, True
+
             # HH:MM:SS[.ssssss]
             case _, _, ":", _, _, ":", _, _, ".", *_:
                 yield segment[0:2], "hours", 24, True
@@ -59,6 +71,18 @@ class timedelta(datetime.timedelta):
                 yield segment[0:2], "hours", 24, True
                 yield segment[3:5], "minutes", 60, True
                 yield segment[6:8], "seconds", 60, True
+
+            # 240000[.000000]
+            case "2", "4", _, _, _, _, ".", *_:
+                yield segment[0:2], "hours", 25, True
+                yield segment[3:5], "minutes", 0, True
+                yield segment[6:15], "seconds", 0, False
+
+            # 240000
+            case "2", "4", _, _, _, _:
+                yield segment[0:2], "hours", 25, True
+                yield segment[3:5], "minutes", 0, True
+                yield segment[6:8], "seconds", 0, True
 
             # HHMMSS[.ssssss]
             case _, _, _, _, _, _, ".", *_:
