@@ -213,7 +213,7 @@ class TimedeltaISOFormat(unittest.TestCase):
             months: float | int,
             years: float | int,
             **kwargs: float | int,
-        ) -> "TimedeltaISOFormat.YearMonthTimedelta":
+        ) -> TimedeltaISOFormat.YearMonthTimedelta:
             attribs = dict(
                 __repr__=cls.__repr__,
                 isoformat=cls.isoformat,
