@@ -47,6 +47,8 @@ valid_durations = [
     # matching datetime.timedelta microsecond range
     ("P4DT0.000001S", timedelta(days=4, microseconds=1)),
     ("PT0.999999S", timedelta(microseconds=999999)),
+    ("PT24:00:00", timedelta(hours=24)),
+    ("PT24:00:00.000000", timedelta(hours=24)),
 ]
 
 invalid_durations = [
@@ -84,7 +86,7 @@ invalid_durations = [
     ("PT12:60:00", "minutes value of 60 exceeds range [0..60)"),
     ("PT12:61:00", "minutes value of 61 exceeds range [0..60)"),
     ("PT15:25:60", "seconds value of 60 exceeds range [0..60)"),
-    ("PT24:00:00", "hours value of 24 exceeds range [0..24)"),
+    ("PT24:00:00.000001", "seconds value of 00.000001 exceeds range [0..0]"),
     # invalid date-format style durations
     ("P0000-1-0", "unable to parse '1-0' as a positive number"),
     ("PT1:2:3", "unable to parse '1:2:3' into time components"),
