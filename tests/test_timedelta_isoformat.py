@@ -83,6 +83,7 @@ invalid_durations = [
     ("P0000-367", "days value of 367 exceeds range [0..366]"),
     ("P0000-400", "days value of 400 exceeds range [0..366]"),
     ("P0000-13-00", "months value of 13 exceeds range [0..12]"),
+    ("PT25:16:09", "hours value of 25 exceeds range [0..24)"),
     ("PT12:60:00", "minutes value of 60 exceeds range [0..60)"),
     ("PT12:61:00", "minutes value of 61 exceeds range [0..60)"),
     ("PT15:25:60", "seconds value of 60 exceeds range [0..60)"),
