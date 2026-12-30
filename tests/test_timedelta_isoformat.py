@@ -37,6 +37,7 @@ valid_durations = [
     ("PT040506", timedelta(hours=4, minutes=5, seconds=6)),
     ("PT04:05:06", timedelta(hours=4, minutes=5, seconds=6)),
     ("PT00:00:00.001", timedelta(microseconds=1000)),
+    ("PT240000", timedelta(hours=24)),
     # calendar edge cases
     ("P0000-366", timedelta(days=366)),
     ("PT23:59:59", timedelta(hours=23, minutes=59, seconds=59)),
@@ -49,6 +50,7 @@ valid_durations = [
     ("PT0.999999S", timedelta(microseconds=999999)),
     ("PT24:00:00", timedelta(hours=24)),
     ("PT24:00:00.000000", timedelta(hours=24)),
+    ("PT240000.000000", timedelta(hours=24)),
 ]
 
 invalid_durations = [
