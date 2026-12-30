@@ -75,14 +75,14 @@ class timedelta(datetime.timedelta):
             # 240000[.000000]
             case "2", "4", _, _, _, _, ".", *_:
                 yield segment[0:2], "hours", 25, True
-                yield segment[3:5], "minutes", 0, True
-                yield segment[6:15], "seconds", 0, False
+                yield segment[2:4], "minutes", 0, True
+                yield segment[4:13], "seconds", 0, False
 
             # 240000
             case "2", "4", _, _, _, _:
                 yield segment[0:2], "hours", 25, True
-                yield segment[3:5], "minutes", 0, True
-                yield segment[6:8], "seconds", 0, True
+                yield segment[2:4], "minutes", 0, True
+                yield segment[4:6], "seconds", 0, True
 
             # HHMMSS[.ssssss]
             case _, _, _, _, _, _, ".", *_:
