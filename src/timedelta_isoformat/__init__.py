@@ -1,5 +1,6 @@
 """Supplemental ISO8601 duration format support for :py:class:`datetime.timedelta`"""
 import datetime
+import math
 from collections.abc import Iterator
 
 
@@ -192,8 +193,11 @@ class timedelta(datetime.timedelta):
             minutes += hours * 60
             hours %= 1
         if seconds and minutes:
-            seconds += minutes * 60
-            minutes %= 1
+            total_seconds = seconds + minutes * 60
+            # Keep minutes separate when adjacent floats are more than a microsecond apart.
+            if not self.microseconds or math.ulp(total_seconds) <= 1e-6:
+                seconds = total_seconds
+                minutes %= 1
 
         result = f"P{days}D" if days else "P"
         if hours or minutes or seconds:

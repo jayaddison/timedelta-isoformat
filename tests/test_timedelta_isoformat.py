@@ -48,6 +48,9 @@ valid_durations = [
     # matching datetime.timedelta microsecond range
     ("P4DT0.000001S", timedelta(days=4, microseconds=1)),
     ("PT0.999999S", timedelta(microseconds=999999)),
+    # Folding the whole duration into floating-point seconds would lose precision
+    ("P99420DT12H56M32.000001S", timedelta(seconds=2**33, microseconds=1)),
+    ("P999999999DT23H59M59.999999S", timedelta(days=999999999, seconds=86399, microseconds=999999)),
     ("PT24:00:00", timedelta(hours=24)),
     ("PT24:00:00.000000", timedelta(hours=24)),
     ("PT240000.000000", timedelta(hours=24)),
@@ -151,6 +154,8 @@ format_expectations = [
     (timedelta(seconds=10, microseconds=0), "PT10S"),
     (timedelta(minutes=10), "PT10M"),
     # concise representations
+    (timedelta(seconds=2**33 - 1, microseconds=1), "PT8589934591.000001S"),
+    (timedelta(seconds=2**33), "PT8589934592S"),
     (timedelta(minutes=120, hours=2), "PT4H"),
     (timedelta(hours=48), "P2D"),
     (timedelta(days=2, hours=12), "PT60H"),
