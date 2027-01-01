@@ -210,6 +210,7 @@ class TimedeltaISOFormat(unittest.TestCase):
                 parsed_timedelta = timedelta.fromisoformat(duration_string)
                 parsed_duration_string = parsed_timedelta.isoformat()
                 self.assertEqual(parsed_timedelta, valid_timedelta)
+                self.assertTrue(len(parsed_duration_string) <= len(duration_string))
                 if "." not in valid_input and "," not in valid_input:
                     self.assertTrue(len(parsed_duration_string) <= len(valid_input))
 
