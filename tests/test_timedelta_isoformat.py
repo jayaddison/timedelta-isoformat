@@ -204,13 +204,13 @@ class TimedeltaISOFormat(unittest.TestCase):
 
     def test_roundtrip_valid(self) -> None:
         """Round-trip from valid duration to string and back maintains the same value"""
-        for _, valid_timedelta in valid_durations:
-            with self.subTest(valid_timedelta=valid_timedelta):
+        for valid_input, valid_timedelta in valid_durations:
+            with self.subTest(valid_input=valid_input, valid_timedelta=valid_timedelta):
                 duration_string = valid_timedelta.isoformat()
                 parsed_timedelta = timedelta.fromisoformat(duration_string)
                 parsed_duration_string = parsed_timedelta.isoformat()
                 self.assertEqual(parsed_timedelta, valid_timedelta)
-                self.assertFalse(len(parsed_duration_string) > len(duration_string))
+                self.assertFalse(len(parsed_duration_string) > len(valid_input))
 
     class YearMonthTimedelta(timedelta):
         """Subclass of :py:class:`timedelta_isoformat.timedelta` for year/month tests"""
