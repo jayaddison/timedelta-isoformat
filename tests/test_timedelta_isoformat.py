@@ -210,7 +210,7 @@ class TimedeltaISOFormat(unittest.TestCase):
                 parsed_timedelta = timedelta.fromisoformat(duration_string)
                 parsed_duration_string = parsed_timedelta.isoformat()
                 self.assertEqual(parsed_timedelta, valid_timedelta)
-                self.assertFalse(len(parsed_duration_string) > len(duration_string))
+                self.assertTrue(len(parsed_duration_string) <= len(duration_string))
 
     class YearMonthTimedelta(timedelta):
         """Subclass of :py:class:`timedelta_isoformat.timedelta` for year/month tests"""
