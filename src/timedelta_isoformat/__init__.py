@@ -182,8 +182,6 @@ class timedelta(datetime.timedelta):
         days = self.days
         minutes, seconds = divmod(self.seconds, 60)
         hours, minutes = divmod(minutes, 60)
-        if self.microseconds:
-            seconds += self.microseconds / 1_000_000  # type: ignore
 
         if hours and days:
             hours += days * 24
@@ -196,9 +194,9 @@ class timedelta(datetime.timedelta):
             minutes %= 1
 
         result = f"P{days}D" if days else "P"
-        if hours or minutes or seconds:
+        if hours or minutes or seconds or self.microseconds:
             result += "T"
             result += f"{hours}H" if hours else ""
             result += f"{minutes}M" if minutes else ""
-            result += f"{seconds:.6f}".rstrip("0").rstrip(".") + "S" if seconds else ""
+            result += f"{seconds}" + ("." + f"{self.microseconds}".zfill(6).rstrip("0") if self.microseconds else "") + "S" if seconds or self.microseconds else ""
         return result
