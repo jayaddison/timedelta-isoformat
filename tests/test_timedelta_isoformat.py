@@ -140,6 +140,8 @@ invalid_durations = [
     ("PT1H2", "missing unit designator after '2'"),
     ("P20D4T", "missing unit designator after '4'"),
     ("P1D5T", "missing unit designator after '5'"),
+    # too many digits to guarantee accurate floating-point representation
+    ("PT8589934592.000001S", "unable to guarantee parsed measurement accuracy for '8589934592.000001'"),
 ]
 
 # ambiguous cases

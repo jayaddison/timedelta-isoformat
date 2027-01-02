@@ -1,6 +1,7 @@
 """Supplemental ISO8601 duration format support for :py:class:`datetime.timedelta`"""
 import datetime
 from collections.abc import Iterator
+from sys import float_info
 
 
 class timedelta(datetime.timedelta):
@@ -148,6 +149,7 @@ class timedelta(datetime.timedelta):
         unit = None
         for value, unit, limit, integer_only in components:
             assert value.isdigit() if integer_only else value[0:1].isdigit(), f"unable to parse '{value}' as a positive number"
+            assert len(value) <= float_info.dig, f"unable to guarantee parsed measurement accuracy for '{value}'"
             quantity = float(value)
             if limit is None:
                 assert 0 <= quantity, f"{unit} value of {value} exceeds range [0..+∞)"
