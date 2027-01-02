@@ -1,7 +1,7 @@
 timedelta-isoformat
 ===================
 
-The `timedelta-isoformat <https://pypi.org/project/timedelta-isoformat/>`_ library provides supplemental `ISO 8601 duration <https://en.wikipedia.org/wiki/ISO_8601#Durations>`_ support to the `datetime.timedelta <https://docs.python.org/3/library/datetime.html#datetime.timedelta>`_ class.
+The `timedelta-isoformat <https://pypi.org/project/timedelta-isoformat/>`__ library provides supplemental `ISO 8601 duration <https://en.wikipedia.org/wiki/ISO_8601#Durations>`__ support to the `datetime.timedelta <https://docs.python.org/3/library/datetime.html#datetime.timedelta>`__ class.
 
 The library is pure-Python, and does not depend upon regular expressions.
 
@@ -37,4 +37,4 @@ Some of the significant design decisions made within this library are:
 * Empty time segments at the end of duration strings are allowed (``P1DT`` is considered valid)
 * Measurement limits are checked within date/time segments (``PT20:59:01`` is within limits; ``PT20:60:01`` is not)
 * Measurement values are parsed into floating-point values (at the time of writing, precise procedural algorithms to parse base-ten strings into integers for large inputs are not practical -- or not widely known)
-* When inputs are reliably known to be of correct type and format, assertions should be safe to remove (for example, by including the `-O command-line flag when invoking the Python interpreter <https://docs.python.org/3/using/cmdline.html#cmdoption-O>`_) to improve runtime performance
+* When inputs are reliably known to be of correct type and format, assertions should be safe to remove (for example, by including the `-O command-line flag when invoking the Python interpreter <https://docs.python.org/3/using/cmdline.html#cmdoption-O>`__) to improve runtime performance
