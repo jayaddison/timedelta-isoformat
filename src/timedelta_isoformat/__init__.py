@@ -1,6 +1,7 @@
 """Supplemental ISO8601 duration format support for :py:class:`datetime.timedelta`"""
 import datetime
 from collections.abc import Iterator
+from sys import float_info
 
 
 class timedelta(datetime.timedelta):
@@ -148,6 +149,7 @@ class timedelta(datetime.timedelta):
         unit = None
         for value, unit, limit, integer_only in components:
             assert value.isdigit() if integer_only else value[0:1].isdigit(), f"unable to parse '{value}' as a positive number"
+            assert len(value) <= float_info.dig, f"unable to guarantee parsed measurement accuracy for '{value}'"
             quantity = float(value)
             if limit is None:
                 assert 0 <= quantity, f"{unit} value of {value} exceeds range [0..+∞)"
@@ -182,23 +184,22 @@ class timedelta(datetime.timedelta):
         days = self.days
         minutes, seconds = divmod(self.seconds, 60)
         hours, minutes = divmod(minutes, 60)
-        if self.microseconds:
-            seconds += self.microseconds / 1_000_000  # type: ignore
 
-        if hours and days:
-            hours += days * 24
-            days %= 1
-        if minutes and hours:
-            minutes += hours * 60
-            hours %= 1
-        if seconds and minutes:
-            seconds += minutes * 60
-            minutes %= 1
+        if not self.microseconds:
+            if hours and days:
+                hours += days * 24
+                days %= 1
+            if minutes and hours:
+                minutes += hours * 60
+                hours %= 1
+            if seconds and minutes:
+                seconds += minutes * 60
+                minutes %= 1
 
         result = f"P{days}D" if days else "P"
-        if hours or minutes or seconds:
+        if hours or minutes or seconds or self.microseconds:
             result += "T"
             result += f"{hours}H" if hours else ""
             result += f"{minutes}M" if minutes else ""
-            result += f"{seconds:.6f}".rstrip("0").rstrip(".") + "S" if seconds else ""
+            result += f"{seconds}" + ("." + f"{self.microseconds}".zfill(6).rstrip("0") if self.microseconds else "") + "S" if seconds or self.microseconds else ""
         return result
