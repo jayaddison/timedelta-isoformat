@@ -155,6 +155,7 @@ format_expectations = [
     (timedelta(minutes=10), "PT10M"),
     (timedelta(seconds=2**33 - 1, microseconds=1), "PT8589934591.000001S"),
     (timedelta(seconds=2**33), "PT8589934592S"),
+    (timedelta(seconds=2**33, microseconds=1), "PT8589934592.000001S"),
     # concise representations
     (timedelta(minutes=120, hours=2), "PT4H"),
     (timedelta(hours=48), "P2D"),
