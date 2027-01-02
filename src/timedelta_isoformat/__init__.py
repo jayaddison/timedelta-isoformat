@@ -137,7 +137,7 @@ class timedelta(datetime.timedelta):
                 raise ValueError(f"unexpected character '{char}'")
 
             value, unit, accumulator = accumulator, next(context), ""
-            yield value, unit, None, False  # todo: replace 'None' with floating-point accuracy limit?
+            yield value, unit, None, False
 
         if accumulator:
             assert not unit, f"missing unit designator after '{accumulator}'"
